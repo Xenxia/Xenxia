@@ -1,0 +1,83 @@
+# Put this file in your Xenxia/Xenxia repo at: .github/workflows/readme-cards.yml
+# It regenerates the stats/pin cards once a day and commits them to profile/
+name: Update README cards
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # every day at 03:00 UTC
+  workflow_dispatch:       # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    env:
+      THEME: theme=vue-dark&hide_border=true&show_icons=true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stats card
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: stats
+          options: username=Xenxia&${{ env.THEME }}&title_color=842FAD&include_all_commits=true
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Top languages card
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: top-langs
+          options: username=Xenxia&${{ env.THEME }}&title_color=842FAD&layout=compact&langs_count=6
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pin - ProxmoxTools
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: pin
+          options: username=Xenxia&repo=ProxmoxTools&${{ env.THEME }}&title_color=D8A300
+          path: profile/pin-proxmoxtools.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pin - SortedKi
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: pin
+          options: username=Xenxia&repo=SortedKi&${{ env.THEME }}&title_color=EE4A77
+          path: profile/pin-sortedki.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pin - TemplateStr-Go
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: pin
+          options: username=CheeseGrinder&repo=TemplateStr-Go&${{ env.THEME }}&title_color=00ADD8
+          path: profile/pin-templatestr-go.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pin - TemplateStr-Python
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: pin
+          options: username=CheeseGrinder&repo=TemplateStr-Python&${{ env.THEME }}&title_color=3572A5
+          path: profile/pin-templatestr-python.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pin - TemplateStr-Rust
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: pin
+          options: username=CheeseGrinder&repo=TemplateStr-Rust&${{ env.THEME }}&title_color=DEA584
+          path: profile/pin-templatestr-rust.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git diff --cached --quiet || git commit -m "Update README cards"
+          git push
